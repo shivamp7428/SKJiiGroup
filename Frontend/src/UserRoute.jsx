@@ -19,7 +19,7 @@ import CommunityPage from "./Pages/Community";
 import PrivacyPolicy from "./Pages/Privacy";
 import Terms from "./Pages/Terms";
 import Dashboard from "./Pages/Dashboard";
-import PrivateRoute from "./routes/PrivateRoute"; 
+import PrivateRoute from "./Routes/PrivateRoute";
 import PublicRoute from "./Routes/PublicRoute";
 import NotFound from './Component/NotFound';
 import Profile from "./Pages/Profile";
