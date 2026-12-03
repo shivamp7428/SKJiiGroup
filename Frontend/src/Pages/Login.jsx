@@ -28,7 +28,7 @@ const Login = () => {
 
     try {
      const API_URL = import.meta.env.VITE_API_URL;
-
+console.log("Backend API URL:", API_URL);
 const url = isSignup
   ? `${API_URL}/api/v1/register`
   : `${API_URL}/api/v1/login`;
