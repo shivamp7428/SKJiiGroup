@@ -27,9 +27,11 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const url = isSignup
-        ? "http://localhost:5000/api/v1/register"
-        : "http://localhost:5000/api/v1/login";
+     const API_URL = import.meta.env.VITE_API_URL;
+
+const url = isSignup
+  ? `${API_URL}/api/v1/register`
+  : `${API_URL}/api/v1/login`;
 
       const payload = isSignup
         ? formData
