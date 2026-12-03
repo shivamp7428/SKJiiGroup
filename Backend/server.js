@@ -14,6 +14,7 @@ const allowedOrigins = [
   "http://localhost:5173",
   "https://skjiigroup.com",
   "https://www.skjiigroup.com",
+  "https://sk-jii-group-43yl.vercel.app",
 ];
 
 app.use(
