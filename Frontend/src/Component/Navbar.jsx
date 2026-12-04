@@ -58,26 +58,9 @@ export default function Navbar() {
         }`}
       >
         <nav className="flex items-center justify-between md:px-30 px-6 py-4">
-          <Link to="/" className="flex items-center gap-3">
+          <Link to="/" className="flex items-center gap-3 shrink-0">
             <Logo />
           </Link>
-
-          {isAuth ? (
-            <Link to="/Profile" className="relative group md:hidden z-10 left-10">
-              <div className="w-8 h-8 rounded-full bg-teal-500 text-white flex items-center justify-center uppercase font-semibold cursor-pointer">
-                {user?.name?.[0] || "U"}
-              </div>
-              <span
-                className="absolute -bottom-8 left-1/2 -translate-x-1/2 
-                 whitespace-nowrap rounded px-2 text-xs text-black border 
-                opacity-0 group-hover:opacity-100 transition tracking-wider"
-              >
-                Profile
-              </span>
-            </Link>
-          ) : (
-            <h1></h1>
-          )}
 
           <div className="hidden md:flex gap-10 font-light text-slate-500 items-center">
             {!isAuth ? (
@@ -143,7 +126,7 @@ export default function Navbar() {
                 >
                   Logout
                 </button>
-                <Link to="/profile" className="relative group">
+                <Link to="/profile" className="relative group shrink-0">
                   <div className="w-9 h-9 rounded-full bg-teal-500 text-white flex items-center justify-center uppercase font-semibold cursor-pointer">
                     {user?.name?.[0] || "U"}
                   </div>
@@ -159,12 +142,23 @@ export default function Navbar() {
             )}
           </div>
 
-          <button
-            className="md:hidden text-3xl cursor-pointer font-bold"
-            onClick={() => setOpen(!open)}
-          >
-            {open ? "✕" : "☰"}
-          </button>
+          <div className="flex items-center gap-3 md:hidden shrink-0">
+            {isAuth && (
+              <Link to="/profile" className="relative group">
+                <div className="w-8 h-8 rounded-full bg-teal-500 text-white flex items-center justify-center uppercase font-semibold cursor-pointer">
+                  {user?.name?.[0] || "U"}
+                </div>
+              </Link>
+            )}
+
+            <button
+              className="text-3xl cursor-pointer font-bold leading-none"
+              onClick={() => setOpen(!open)}
+              aria-label="Toggle Menu"
+            >
+              {open ? "✕" : "☰"}
+            </button>
+          </div>
         </nav>
 
         {open && (
