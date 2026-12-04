@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import Loader from "../Component/Loader";
-import { Link } from "react-router-dom";
 import { GiCrossedSabres } from "react-icons/gi";
 
 const coursesData = [
@@ -178,13 +177,10 @@ const Dashboard = () => {
         `}
       >
         <div className="p-6 flex items-center justify-between border-b border-slate-100">
-          <Link to="/" className="flex mt-5 items-center gap-3 md:hidden">
-            <h1 className="text-4xl font-bold tracking-tight text-[#0A0A0A]">
-              SK<span className="font-light text-gray-400">Tech <p className="text-2xl">Courses</p></span>
-            </h1>
-          </Link>
-          <button onClick={() => setMobileSidebarOpen(false)} className="md:hidden ml-20 cursor-pointer"><GiCrossedSabres className="w-8 h-8"/></button>
           <span className="font-light text-2xl text-gray-400 md:block hidden">Courses</span>
+          <button onClick={() => setMobileSidebarOpen(false)} className="md:hidden cursor-pointer">
+            <GiCrossedSabres className="w-8 h-8" />
+          </button>
           <button 
             onClick={() => setMobileSidebarOpen(false)}
             className="md:hidden p-2 text-slate-400 hover:text-slate-600"
